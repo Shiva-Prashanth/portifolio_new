@@ -1,0 +1,121 @@
+.profilesSection {
+  padding: 80px 0;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.heading {
+  font-size: clamp(1.75rem, 5vw, 2.5rem);
+  color: var(--text-primary);
+  margin-bottom: 60px;
+  text-align: center;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 24px;
+}
+
+.card {
+  background: var(--glass);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border: 1px solid var(--glass-border);
+  border-radius: 24px;
+  padding: 3rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  text-decoration: none;
+}
+
+/* 2+1 Pattern: Every 3rd card spans 2 columns */
+.card:nth-child(3n) {
+  grid-column: span 2;
+  flex-direction: row;
+  justify-content: center;
+  gap: 50px;
+  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(30, 41, 59, 0.7) 100%);
+  padding: 2.5rem 4rem;
+}
+
+.card:hover {
+  transform: translateY(-8px);
+  border-color: rgba(99, 102, 241, 0.4);
+  background: rgba(30, 41, 59, 0.9);
+}
+
+.card:nth-child(3n):hover {
+  transform: translateY(-5px) scale(1.01);
+}
+
+.iconWrapper {
+  color: var(--accent-primary);
+  margin-bottom: 1.5rem;
+  transition: transform 0.4s ease;
+  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.3));
+}
+
+.card:nth-child(3n) .iconWrapper {
+  margin-bottom: 0;
+  transform: scale(1.2);
+}
+
+.card:hover .iconWrapper {
+  transform: scale(1.1) rotate(5deg);
+  color: var(--accent-secondary);
+}
+
+.textContainer {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.card:nth-child(3n) .textContainer {
+  align-items: flex-start;
+  text-align: left;
+}
+
+.platformName {
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  margin-bottom: 0.5rem;
+}
+
+.label {
+  color: var(--text-muted);
+  font-size: 0.9rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.1em;
+  transition: color 0.3s ease;
+}
+
+.card:hover .label {
+  color: var(--accent-primary);
+}
+
+@media (max-width: 868px) {
+  .grid {
+    grid-template-columns: 1fr;
+  }
+  
+  .card:nth-child(3n) {
+    grid-column: span 1;
+    flex-direction: column;
+    padding: 3rem 2rem;
+    gap: 1.5rem;
+  }
+  
+  .card:nth-child(3n) .textContainer {
+    align-items: center;
+    text-align: center;
+  }
+}
