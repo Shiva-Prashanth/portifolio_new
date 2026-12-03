@@ -1,22 +1,48 @@
+.sectionWrapper {
+  min-height: auto;
+  padding: 72px 5%;
+}
+
 .profilesSection {
-  padding: 80px 0;
   max-width: 1200px;
+  width: 100%;
   margin: 0 auto;
+}
+
+.header {
+  margin-bottom: 36px;
 }
 
 .heading {
   font-size: clamp(1.75rem, 5vw, 2.5rem);
   color: var(--text-primary);
-  margin-bottom: 60px;
-  text-align: center;
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
   font-weight: 800;
   letter-spacing: -0.02em;
 }
 
+.heading::after {
+  content: '';
+  display: block;
+  height: 1px;
+  flex-grow: 1;
+  background: linear-gradient(to right, var(--glass-border), transparent);
+  margin-left: 20px;
+}
+
+.subtitle {
+  color: var(--text-secondary);
+  font-size: 0.98rem;
+  max-width: 600px;
+}
+
 .grid {
   display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 24px;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 18px;
+  align-items: stretch;
 }
 
 .card {
@@ -24,98 +50,97 @@
   backdrop-filter: blur(12px);
   -webkit-backdrop-filter: blur(12px);
   border: 1px solid var(--glass-border);
-  border-radius: 24px;
-  padding: 3rem 2rem;
+  border-radius: 16px;
+  padding: 1.35rem 1.25rem;
   display: flex;
   flex-direction: column;
-  align-items: center;
-  text-align: center;
-  transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+  justify-content: space-between;
+  gap: 16px;
   text-decoration: none;
-}
-
-/* 2+1 Pattern: Every 3rd card spans 2 columns */
-.card:nth-child(3n) {
-  grid-column: span 2;
-  flex-direction: row;
-  justify-content: center;
-  gap: 50px;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.1) 0%, rgba(30, 41, 59, 0.7) 100%);
-  padding: 2.5rem 4rem;
+  cursor: pointer;
+  height: 100%;
+  transition: transform 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .card:hover {
-  transform: translateY(-8px);
-  border-color: rgba(99, 102, 241, 0.4);
-  background: rgba(30, 41, 59, 0.9);
+  transform: translateY(-4px);
+  border-color: rgba(99, 102, 241, 0.45);
+  background: rgba(30, 41, 59, 0.85);
 }
 
-.card:nth-child(3n):hover {
-  transform: translateY(-5px) scale(1.01);
+.cardTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
 }
 
 .iconWrapper {
   color: var(--accent-primary);
-  margin-bottom: 1.5rem;
-  transition: transform 0.4s ease;
-  filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.3));
-}
-
-.card:nth-child(3n) .iconWrapper {
-  margin-bottom: 0;
-  transform: scale(1.2);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: color 0.25s ease;
 }
 
 .card:hover .iconWrapper {
-  transform: scale(1.1) rotate(5deg);
   color: var(--accent-secondary);
+}
+
+.externalIndicator {
+  color: var(--text-muted);
+  display: flex;
+  align-items: center;
+  transition: color 0.25s ease, transform 0.25s ease;
+}
+
+.card:hover .externalIndicator {
+  color: var(--accent-secondary);
+  transform: translate(2px, -2px);
 }
 
 .textContainer {
   display: flex;
   flex-direction: column;
-  align-items: center;
-}
-
-.card:nth-child(3n) .textContainer {
-  align-items: flex-start;
-  text-align: left;
+  gap: 6px;
 }
 
 .platformName {
-  font-size: 1.5rem;
-  font-weight: 800;
+  font-size: 1.1rem;
+  font-weight: 700;
   color: var(--text-primary);
-  margin-bottom: 0.5rem;
+  margin: 0;
 }
 
-.label {
-  color: var(--text-muted);
-  font-size: 0.9rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  transition: color 0.3s ease;
+.description {
+  color: var(--text-secondary);
+  font-size: 0.85rem;
+  line-height: 1.45;
+  margin: 0;
 }
 
-.card:hover .label {
-  color: var(--accent-primary);
+@media (max-width: 968px) {
+  .grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 16px;
+  }
 }
 
-@media (max-width: 868px) {
+@media (max-width: 600px) {
+  .sectionWrapper {
+    padding: 56px 5%;
+  }
+
+  .grid {
+    gap: 12px;
+  }
+
+  .card {
+    padding: 1.1rem 1rem;
+  }
+}
+
+@media (max-width: 390px) {
   .grid {
     grid-template-columns: 1fr;
-  }
-  
-  .card:nth-child(3n) {
-    grid-column: span 1;
-    flex-direction: column;
-    padding: 3rem 2rem;
-    gap: 1.5rem;
-  }
-  
-  .card:nth-child(3n) .textContainer {
-    align-items: center;
-    text-align: center;
   }
 }

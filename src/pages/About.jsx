@@ -4,8 +4,6 @@ import styles from './About.module.css';
 import profileImage from '../images/shiva-profile.png';
 
 function About() {
-  const skills = ['React', 'Next.js', 'Node.js', 'Python', 'Flask', 'PostgreSQL', 'Firebase', 'TypeScript', 'REST APIs', 'Git'];
-
   return (
     <Section id="about">
       <div className={styles.aboutContent}>
@@ -13,23 +11,14 @@ function About() {
           <h2 className={styles.heading}>About Me</h2>
           <div className={styles.paragraphs}>
             <p>
-              I'm Shiva Prashanth — a full-stack developer and National GenAI Hackathon finalist who builds things that actually work in production. My interest in software started early, but it got serious when I realized I enjoy the full picture: the architecture, the edge cases, and the moment a system just clicks into place.
+              I like to understand a problem properly before I pick any tools: who will use it, where it could break, and what a good answer looks like.
             </p>
             <p>
-              I'm currently pursuing B.Tech in Computer Science at VNRVJIET, Hyderabad (CGPA: 8.92). I've built a real-time multi-portal food ordering system with a WhatsApp chatbot and a 5-second polling engine, and architected Bifrost — a campus collaboration platform with 6 fully functional modules serving an entire student body. I don't just ship features; I think in systems.
+              That&apos;s why I enjoy working across the stack. The database, the API and the screen are three views of the same problem, and the edge cases between them are where the interesting work happens. The best moment is when a system I&apos;ve been debugging finally clicks into place.
             </p>
             <p>
-              These days I'm focused on building scalable full-stack applications and going deeper into GenAI integrations. I write clean code, move fast, and take ownership seriously.
+              AI and data science pull me in for a similar reason: they&apos;re another way to understand a problem, through the data it leaves behind. I&apos;m still learning, and I&apos;d rather learn by building something useful. I&apos;m a B.Tech Computer Science student at VNRVJIET (CGPA 9.04), and I&apos;m looking for an internship where I can keep doing exactly that, with a team.
             </p>
-          </div>
-          
-          <h3 className={styles.subHeading}>Tech Stack</h3>
-          <div className={styles.skillsCloud}>
-            {skills.map((skill, index) => (
-              <span key={index} className={styles.skillTag}>
-                <span className={styles.bullet}>▸</span> {skill}
-              </span>
-            ))}
           </div>
         </div>
 

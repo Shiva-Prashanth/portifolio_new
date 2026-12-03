@@ -33,19 +33,15 @@ function Home() {
         animate="visible"
       >
         <motion.span variants={itemVariants} className={styles.badge}>
-          Available for new opportunities
+          Exploring opportunities in Software Development and Applied AI
         </motion.span>
         
-        <motion.h1 variants={itemVariants} className={styles.name}>
-          Shiva <span className="accent-text">Prashanth</span>
+        <motion.h1 variants={itemVariants} className={styles.title}>
+          Everyday problems, built as working software.
         </motion.h1>
         
-        <motion.h2 variants={itemVariants} className={styles.title}>
-          Full-stack developer building and deploying <span className={styles.highlight}>real-world web applications.</span>
-        </motion.h2>
-        
         <motion.p variants={itemVariants} className={styles.tagline}>
-          Full-stack developer & National GenAI Hackathon finalist, building scalable web applications that solve real-world problems.
+          Full-stack apps for ordering, campus collaboration and food recovery, with machine learning where it earns its place.
         </motion.p>
         
         <motion.div variants={itemVariants} className={styles.ctaWrapper}>
@@ -53,7 +49,7 @@ function Home() {
             onClick={() => document.getElementById('projects').scrollIntoView({ behavior: 'smooth' })} 
             className={styles.primaryButton}
           >
-            Explore Projects
+            See the projects
           </button>
           <button 
             onClick={() => document.getElementById('contact').scrollIntoView({ behavior: 'smooth' })} 
