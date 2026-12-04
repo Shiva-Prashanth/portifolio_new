@@ -5,10 +5,22 @@ import profileImage from '../images/shiva-profile.png';
 
 function About() {
   return (
-    <Section id="about">
-      <div className={styles.aboutContent}>
+    <Section id="about" className={styles.sectionWrapper}>
+      <div className={styles.aboutContainer}>
         <div className={styles.textSide}>
-          <h2 className={styles.heading}>About Me</h2>
+          <span className={styles.eyebrow}>01 // ABOUT ME</span>
+          <h2 className={styles.heading}>
+            Understanding the problem
+            <br />
+            before picking the tools.
+          </h2>
+
+          <div className={styles.metaStrip}>
+            <span className={styles.metaTag}>B.Tech CSE · VNRVJIET</span>
+            <span className={styles.metaTag}>CGPA 9.04</span>
+            <span className={styles.metaTagAccent}>Full-Stack &amp; Applied AI</span>
+          </div>
+
           <div className={styles.paragraphs}>
             <p>
               I like to understand a problem properly before I pick any tools: who will use it, where it could break, and what a good answer looks like.
@@ -23,10 +35,14 @@ function About() {
         </div>
 
         <div className={styles.imageSide}>
-          <div className={styles.imageWrapper}>
-            <div className={styles.imageBacking} />
+          <div className={styles.imageFrame}>
+            <div className={styles.imageAccentBack} aria-hidden="true" />
             <div className={styles.imageCard}>
               <img src={profileImage} alt="Shiva Prashanth" className={styles.profileImg} />
+            </div>
+            <div className={styles.captionBar}>
+              <span>SHIVA PRASHANTH</span>
+              <span>HYDERABAD, IN</span>
             </div>
           </div>
         </div>

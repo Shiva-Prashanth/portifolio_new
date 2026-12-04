@@ -34,7 +34,7 @@ function Navbar() {
   const handleScroll = () => {
     const totalScroll = document.documentElement.scrollTop;
     const windowHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
-    const scroll = windowHeight > 0 ? `${totalScroll / windowHeight}` : '0';
+    const scroll = windowHeight > 0 ? totalScroll / windowHeight : 0;
     setScrollProgress(scroll);
   };
 
@@ -109,7 +109,9 @@ function Navbar() {
     <nav className={styles.navbar}>
       <div className={styles.progressBar} style={{ transform: `scaleX(${scrollProgress})` }} />
       <div className={styles.logo}>
-        <button onClick={() => scrollToSection('home')} className={styles.logoButton}>Shiva Prashanth</button>
+        <button onClick={() => scrollToSection('home')} className={styles.logoButton}>
+          Shiva Prashanth
+        </button>
       </div>
 
       <div className={`${styles.navLinks} ${isOpen ? styles.open : ''}`}>

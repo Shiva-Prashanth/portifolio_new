@@ -62,7 +62,11 @@ function Achievements() {
   return (
     <Section id="achievements" className={styles.sectionWrapper}>
       <div className={styles.achievementsSection}>
-        <h2 className={styles.heading}>Achievements &amp; Certifications</h2>
+        <div className={styles.sectionHeader}>
+          <span className={styles.eyebrow}>05 // RECOGNITION &amp; CREDENTIALS</span>
+          <h2 className={styles.heading}>Achievements &amp; Certifications</h2>
+        </div>
+
         <div className={styles.grid}>
           {entries.map((entry) => {
             const isAchievement = entry.kind === 'Achievement';

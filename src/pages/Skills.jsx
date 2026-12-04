@@ -76,13 +76,20 @@ function Skills() {
   return (
     <Section id="skills" className={styles.sectionWrapper}>
       <div className={styles.skillsSection}>
-        <h2 className={styles.heading}>Skills</h2>
+        <div className={styles.sectionHeader}>
+          <span className={styles.eyebrow}>03 // CAPABILITIES</span>
+          <h2 className={styles.heading}>Skills</h2>
+        </div>
+
         <div className={styles.grid}>
-          {skillCategories.map((category) => (
+          {skillCategories.map((category, index) => (
             <div key={category.name} className={styles.card}>
               <div className={styles.cardHeader}>
-                <span className={styles.categoryIcon}>{category.icon}</span>
-                <h3 className={styles.categoryTitle}>{category.name}</h3>
+                <div className={styles.titleGroup}>
+                  <span className={styles.categoryIcon}>{category.icon}</span>
+                  <h3 className={styles.categoryTitle}>{category.name}</h3>
+                </div>
+                <span className={styles.indexTag}>0{index + 1}</span>
               </div>
               <ul className={styles.tagList}>
                 {category.items.map((item) => (

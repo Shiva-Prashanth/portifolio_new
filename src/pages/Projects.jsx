@@ -47,7 +47,7 @@ function Projects() {
 
   const PROJECT_ICONS = {
     homeFood: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M5 14a7 7 0 0 1 14 0" />
         <path d="M12 7V5.5a1.5 1.5 0 0 1 3 0" />
         <path d="M3 17h18" />
@@ -57,7 +57,7 @@ function Projects() {
       </svg>
     ),
     smartSurplus: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M12 3a9 9 0 0 1 8.6 6.3" />
         <path d="M20.6 5.5v3.8h-3.8" />
         <path d="M12 21a9 9 0 0 1-8.6-6.3" />
@@ -69,7 +69,7 @@ function Projects() {
       </svg>
     ),
     bifrost: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <circle cx="12" cy="7.5" r="2.5" />
         <path d="M7.5 17.5a4.5 4.5 0 0 1 9 0" />
         <circle cx="5.5" cy="10.5" r="1.8" />
@@ -80,7 +80,7 @@ function Projects() {
       </svg>
     ),
     voting: (
-      <svg xmlns="http://www.w3.org/2000/svg" width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+      <svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.75" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         <path d="M9 11l2 2 4-4" />
         <rect x="7" y="4" width="10" height="10" rx="1.5" />
         <path d="M4 14h16l1 6H3l1-6Z" />
@@ -90,13 +90,13 @@ function Projects() {
   };
 
   const githubIcon = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path>
     </svg>
   );
 
   const externalLinkIcon = (
-    <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+    <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
       <path d="M18 13v6a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h6"></path>
       <polyline points="15 3 21 3 21 9"></polyline>
       <line x1="10" y1="14" x2="21" y2="3"></line>
@@ -104,60 +104,84 @@ function Projects() {
   );
 
   return (
-    <Section id="projects">
+    <Section id="projects" className={styles.sectionWrapper}>
       <div className={styles.projectsSection}>
-        <h2 className={styles.heading}>Featured Projects</h2>
+        <div className={styles.sectionHeader}>
+          <div>
+            <span className={styles.eyebrow}>02 // SELECTED WORK</span>
+            <h2 className={styles.heading}>Featured Projects</h2>
+          </div>
+          <p className={styles.sectionNote}>
+            Full-stack systems, real-time tooling, and applied ML products.
+          </p>
+        </div>
+
         <div className={styles.grid}>
-          {projects.map((project) => (
-            <div key={project.title} className={`${styles.card} ${project.isAiProject ? styles.aiFeaturedCard : ''}`}>
-              <div className={styles.cardHeader}>
-                <div className={`${styles.projectIconBox} ${styles[`iconAccent_${project.accent}`] || ''}`}>
-                  {PROJECT_ICONS[project.iconKey]}
+          {projects.map((project, index) => (
+            <article
+              key={project.title}
+              className={`${styles.card} ${project.isAiProject ? styles.aiFeaturedCard : ''}`}
+            >
+              <div className={styles.cardTopBar}>
+                <div className={styles.indexAndIcon}>
+                  <span className={styles.projectNumber}>0{index + 1}</span>
+                  <div className={`${styles.projectIconBox} ${project.isAiProject ? styles.iconLime : ''}`}>
+                    {PROJECT_ICONS[project.iconKey]}
+                  </div>
                 </div>
+
                 <div className={styles.links}>
                   {project.github && (
-                    <button 
+                    <button
+                      type="button"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
                         window.open(project.github, '_blank', 'noopener,noreferrer');
-                      }} 
-                      className={styles.iconButton}
+                      }}
+                      className={styles.actionButton}
                       aria-label={`${project.title} GitHub Repository`}
                       title="GitHub Repository"
                     >
                       {githubIcon}
+                      <span>Code</span>
                     </button>
                   )}
                   {project.liveDemo && (
                     <button
+                      type="button"
                       onClick={(e) => {
                         e.preventDefault();
                         e.stopPropagation();
                         window.open(project.liveDemo, '_blank', 'noopener,noreferrer');
                       }}
-                      className={styles.iconButton}
+                      className={`${styles.actionButton} ${styles.demoButton}`}
                       aria-label={`${project.title} Live Demo`}
                       title="Live Demo"
                     >
                       {externalLinkIcon}
+                      <span>Live</span>
                     </button>
                   )}
                 </div>
               </div>
 
               <div className={styles.content}>
-                {project.highlight && <span className={styles.highlightBadge}>{project.highlight}</span>}
+                {project.highlight && (
+                  <span className={`${styles.highlightBadge} ${project.isAiProject ? styles.highlightLime : ''}`}>
+                    {project.highlight}
+                  </span>
+                )}
                 <h3 className={styles.projectTitle}>{project.title}</h3>
                 <p className={styles.projectDescription}>{project.description}</p>
-                
+
                 <ul className={styles.techList}>
                   {project.tech.map((tech, i) => (
                     <li key={i}>{tech}</li>
                   ))}
                 </ul>
               </div>
-            </div>
+            </article>
           ))}
         </div>
       </div>

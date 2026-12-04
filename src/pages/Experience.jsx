@@ -12,7 +12,11 @@ function Experience() {
   return (
     <Section id="experience" className={styles.sectionWrapper}>
       <div className={styles.experienceSection}>
-        <h2 className={styles.heading}>Experience</h2>
+        <div className={styles.sectionHeader}>
+          <span className={styles.eyebrow}>04 // EXPERIENCE</span>
+          <h2 className={styles.heading}>Experience</h2>
+        </div>
+
         <div className={styles.timeline}>
           <div className={styles.card}>
             <div className={styles.cardHeader}>

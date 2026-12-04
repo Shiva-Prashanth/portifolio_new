@@ -30,7 +30,11 @@ function CommunityRoles() {
   return (
     <Section id="community-roles" className={styles.sectionWrapper}>
       <div className={styles.rolesSection}>
-        <h2 className={styles.heading}>Community Roles</h2>
+        <div className={styles.sectionHeader}>
+          <span className={styles.eyebrow}>06 // LEADERSHIP &amp; INVOLVEMENT</span>
+          <h2 className={styles.heading}>Community Roles</h2>
+        </div>
+
         <div className={styles.grid}>
           {roles.map((role) => (
             <div key={role.title} className={styles.card}>
